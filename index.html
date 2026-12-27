@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111a17">
+  <meta name="description" content="DEADWOOD: survive the forest, restore the signal, and reach the gate.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23c7e36a'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='34' font-weight='700' fill='%2318211e'%3ED%3C/text%3E%3C/svg%3E">
+  <title>DEADWOOD — The Last Signal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Deadwood home"><span class="brand-mark">D<span>W</span></span><span class="brand-name">DEADWOOD<small>FIELD OPERATIONS</small></span></a>
+      <div class="top-center"><span class="live-dot"></span><span id="round-label">OPERATION 01</span><i></i><span id="clock">00:00</span></div>
+      <div class="top-actions"><span class="signal"><b></b><b></b><b></b><small>NO SIGNAL</small></span><button id="sound-btn" class="icon-button" aria-label="Toggle sound" title="Toggle sound">♫</button><button id="pause-btn" class="icon-button" aria-label="Pause game" title="Pause">Ⅱ</button></div>
+    </header>
+    <section class="layout">
+      <section class="play-column">
+        <div class="intro-row"><div><div class="eyebrow"><span>◇</span> FIELD REPORT &nbsp; / &nbsp; BLACK PINE RESERVE</div><h1>THE LAST <em>SIGNAL</em></h1></div><div class="weather"><span class="weather-icon">☾</span><div><strong>01:43 AM</strong><small>FOG ROLLING IN · 8°C</small></div></div></div>
+        <div class="game-frame" id="game-frame">
+          <canvas id="game" aria-label="Deadwood forest game"></canvas>
+          <div class="canvas-vignette"></div>
+          <div class="map-tag"><span class="tag-dot"></span> BLACK PINE / SECTOR 04</div>
+          <div class="danger-tag" id="danger-tag"><span>!</span> THREAT NEARBY</div>
+          <div class="center-prompt" id="prompt"></div>
+          <div class="start-screen" id="start-screen">
+            <div class="start-card"><div class="start-kicker"><span class="kicker-line"></span> NIGHT SHIFT · INCIDENT 07</div><h2>Something woke<br>in the <em>woods.</em></h2><p>Three fuses. One way out. Don't let it hear you.</p><button id="start-btn" class="primary-btn">ENTER THE FOREST <span>→</span></button><button id="coop-btn" class="coop-btn">＋ &nbsp; ADD A LOCAL PARTNER</button><div class="start-foot"><span id="mode-label">◉ &nbsp; SINGLE PLAYER</span><span>EST. SURVIVAL &nbsp; 06 MIN</span></div></div>
+            <div class="start-coords">N 46° 12' 08.4"<br>W 122° 11' 51.2"</div>
+          </div>
+          <div class="end-screen hidden" id="end-screen"><div class="end-card"><div class="end-kicker" id="end-kicker">MISSION COMPLETE</div><h2 id="end-title">YOU MADE IT <em>OUT.</em></h2><p id="end-copy">The last signal is yours to send.</p><div id="end-stats" class="end-stats"></div><button id="restart-btn" class="primary-btn">RUN IT BACK <span>↻</span></button></div></div>
+          <div class="paused-screen hidden" id="paused-screen"><div><div class="pause-mark">Ⅱ</div><h2>TAKE A BREATH.</h2><p>The woods are still listening.</p><button id="resume-btn" class="primary-btn">BACK TO IT <span>→</span></button></div></div>
+          <div class="touch-controls" id="touch-controls" aria-label="Touch game controls"><div class="dpad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><button class="touch-action" id="touch-action">E<br><small>USE</small></button><button class="touch-run" id="touch-run">RUN</button></div>
+        </div>
+        <div class="below-game"><div class="location"><span class="location-pin">⌖</span><span id="location-text">SOUTHERN CLEARING</span><span class="coords">46.2023° N &nbsp; 122.1975° W</span></div><div class="tip" id="tip-text"><span>◈</span> Stay quiet. Sound carries through the trees.</div></div>
+      </section>
+      <aside class="sidebar">
+        <section class="panel status-panel"><div class="panel-head"><span>FIELD STATUS</span><span class="status-live"><i></i> ACTIVE</span></div><div class="health-block"><div class="health-label"><span>VITALS</span><strong id="health-readout">100<span>%</span></strong></div><div class="health-track"><div class="health-fill" id="health-fill"></div></div><div class="health-note" id="health-note">YOU'RE HOLDING UP. FOR NOW.</div></div><div class="noise-block"><div class="noise-label"><span>NOISE LEVEL</span><span id="noise-word">QUIET</span></div><div class="noise-meter" id="noise-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+        <section class="panel objective-panel"><div class="panel-head"><span>YOUR OBJECTIVE</span><span class="objective-count" id="fuse-count">00 / 03</span></div><div class="objective-title">Restore the signal.<br><em>Get out alive.</em></div><div class="steps"><div class="step" id="step-fuses"><span class="step-icon">01</span><div><strong>FIND THE FUSES</strong><small>Scattered across the forest</small></div><span class="step-check">✓</span></div><div class="step" id="step-install"><span class="step-icon">02</span><div><strong>RESTORE POWER</strong><small>Return to the ranger station</small></div><span class="step-check">✓</span></div><div class="step" id="step-escape"><span class="step-icon">03</span><div><strong>REACH THE GATE</strong><small>North trail, beyond the fence</small></div><span class="step-check">✓</span></div></div><div class="fuse-slots"><span id="fuse-0">FUSE 01 <b>—</b></span><span id="fuse-1">FUSE 02 <b>—</b></span><span id="fuse-2">FUSE 03 <b>—</b></span></div></section>
+        <section class="panel creature-panel"><div class="creature-head"><div><div class="panel-head"><span>KNOWN THREAT</span><span class="threat-level">LEVEL IV</span></div><h3>THE <em>HOLLOW</em></h3><p>Large predator · territorial</p></div><div class="creature-icon">☠</div></div><div class="creature-status"><span class="pulse"></span><span id="creature-status">PATROLLING</span><span class="status-dash"></span><span class="threat-distance" id="threat-distance">UNKNOWN</span></div><p class="creature-note" id="creature-note">Keep your distance. It reacts to sound and movement.</p></section>
+        <div class="controls-panel"><div class="controls-title">SURVIVAL GUIDE <span>⌄</span></div><div class="controls-grid"><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><small>MOVE</small></div><div><kbd>SHIFT</kbd><small>SPRINT</small></div><div><kbd>E</kbd><small>INTERACT</small></div></div></div>
+      </aside>
+    </section>
+    <footer class="footer"><span>BLACK PINE RESERVE <i>·</i> INCIDENT RESPONSE UNIT</span><span>IF FOUND, DO NOT APPROACH THE TREELINE</span><span>BUILD 04.17.92 <i>·</i> <span id="footer-state">STANDBY</span></span></footer>
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
